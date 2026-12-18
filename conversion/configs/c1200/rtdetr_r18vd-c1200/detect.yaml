@@ -1,0 +1,32 @@
+# rtdetr_r18vd (Backbone + Pure-4D HybridEncoder) for C1200 (BSTNNX 8.3.1)
+# Upstream: https://github.com/lyuwenyu/RT-DETR (rtdetr_r18vd_dec3_6x_coco_from_paddle.pth)
+# Board input is BGR planar uint8 (640x640 direct resize); NPU converts to RGB and scales by 1/256
+# (0.00390625 = 16/4096; export folds 256/255 into conv1_1 weight for exact 1/255 equivalence).
+model_path: ./assets/rtdetr_r18vd/rtdetr_r18vd_encoder_4d_s256.onnx
+model_name: rtdetr_r18vd
+result_dir: ./output/rtdetr_r18vd_c1200
+device_engine: C1200
+license_free: true
+logging_level: INFO
+Quant:
+  inputs:
+  - name: images
+    data_reader_method: image_folder_data_reader
+    input_data_set_path: ./calibration_images/rtdetr_r18vd
+    image_process_config:
+      source_image_format: BGR
+      target_image_format: RGB
+      mean: [0.0, 0.0, 0.0]
+      scale: [0.00390625, 0.00390625, 0.00390625]
+  size_limit: 100
+  accuracy_level: 2
+  quantization_method: weight_perchannel
+  DSP_int16_priority: true
+  EDP_int16_priority: true
+  GEMM_int16_priority: true
+Backend:
+  net_batch_size: 1
+  partition:
+    partition_method: partition_greedy
+  emulation:
+    profiling_mode: 2

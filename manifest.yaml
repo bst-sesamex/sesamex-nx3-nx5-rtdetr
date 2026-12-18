@@ -1,0 +1,111 @@
+# Model index of this branch: task -> model -> chip -> package directories, with per-file SHA256.
+# Used by tools/zoo.py (list / verify / smoke / bench / chain).
+schema_version: 1
+repo: sesamex-nx3-nx5-rtdetr
+platform_group: nx3-nx5
+branch: bstnnx-8.3.1
+bstnnx:
+  version: 8.3.1
+  comp_version: 8.3.1-de1720ad
+runtime:
+  a1000:
+    libbsnnrt: 0.13.0
+    bstnpu: 0.1.5
+    pybsnn: 0.2.0+0.13.0
+    os: 2.1.0_20261117-001338_371859
+  c1200:
+    libbsnnrt: 0.13.0
+    bstnpu: 0.2.3
+    pybsnn: 0.2.0+0.13.0
+    os: V2.1.1_20261210-224245_391612
+license:
+  code: MIT
+  third_party:
+  - component: Model code and weights
+    source: lyuwenyu/RT-DETR
+    url: https://github.com/lyuwenyu/RT-DETR
+    license: Apache-2.0
+  - component: Training data
+    source: COCO (annotations CC BY 4.0; images remain with their owners)
+    url: https://cocodataset.org/#termsofuse
+    license: CC BY 4.0 (annotations)
+conversion_inputs:
+  included:
+  - path: conversion/assets/rtdetr_r18vd/rtdetr_r18vd_encoder_4d_s256.onnx
+    size: 64273774
+    sha256: 9152c3c46235f6bf79996679663da002a87cc81f32828399f6ddb9d585690a27
+  - path: conversion/assets/rtdetr_r18vd/rtdetr_r18vd_decoder.onnx
+    size: 16154299
+    sha256: 021533e427c8120e559eede3a3ebd456e27d5c8c958f69ad22d39f86dd1e7d88
+  not_included: []
+tasks:
+  detect:
+  - rtdetr_r18vd
+models:
+  rtdetr_r18vd:
+    task: detect
+    chips:
+      a1000:
+        parts:
+        - package: rtdetr_r18vd-a1000
+          stage: null
+          path: model/a1000/rtdetr_r18vd-a1000
+          config: conversion/configs/a1000/rtdetr_r18vd-a1000/detect.yaml
+          benchmark: benchmarks/a1000/rtdetr_r18vd-a1000/detect.md
+          model_uid: 876496343
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 640
+            - 640
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 640
+            - 640
+            - 3
+            - 1
+          n_outputs: 3
+          size: 16430476
+          files:
+            rtdetr_r18vd.ModelGraph.bin: c648bbd2334235fd48ee2d58ca2ae1c486abc8c07249d3732ecdc415800af742
+            rtdetr_r18vd.ModelGraph.bin.txt: 915fe525ee6168965e9ebd169a98c380caffd254796b282f664ed8836d9f0668
+            rtdetr_r18vd.meta: 7a20057403c06697e79f810cb47456d366bbfa2ba6d7ac99300349ee96222a99
+            rtdetr_r18vd.sdag.bin: baf950009553e5feb6d3cfe67328c8efa2d259a5cc00422a723628fb45fd2e58
+            weights.bin: 4b7a4e150db2a0d6bc3022fca91d2b2ec1df5fdbede89c0c6ebe7cee727477db
+          board_status: supported
+      c1200:
+        parts:
+        - package: rtdetr_r18vd-c1200
+          stage: null
+          path: model/c1200/rtdetr_r18vd-c1200
+          config: conversion/configs/c1200/rtdetr_r18vd-c1200/detect.yaml
+          benchmark: benchmarks/c1200/rtdetr_r18vd-c1200/detect.md
+          model_uid: 1706539500
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 640
+            - 640
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 640
+            - 640
+            - 3
+            - 1
+          n_outputs: 3
+          size: 16426059
+          files:
+            rtdetr_r18vd.ModelGraph.bin: c648bbd2334235fd48ee2d58ca2ae1c486abc8c07249d3732ecdc415800af742
+            rtdetr_r18vd.ModelGraph.bin.txt: 915fe525ee6168965e9ebd169a98c380caffd254796b282f664ed8836d9f0668
+            rtdetr_r18vd.meta: 7dd209bcd4337c0f62d49684db91ec77c1f8ba0e11fe72ba4854b897f01e8d69
+            rtdetr_r18vd.sdag.bin: d51296710c5031135ae3712da4bede944e0b88ee2b7db3547945360957406260
+            weights.bin: bb4d9b0fc527e7a165f9da5a93acd84065c4945123d6f85748bc9729fa2fd105
+          board_status: supported

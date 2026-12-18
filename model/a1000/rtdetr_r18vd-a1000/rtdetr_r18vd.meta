@@ -1,0 +1,143 @@
+{
+  "name": "rtdetr_r18vd",
+  "comp_version": "8.3.1-de1720ad",
+  "device": "A1000B0",
+  "meta_fmt_ver": 0.5,
+  "net_fw_commitid": "288cecf4",
+  "model_uid": 876496343,
+  "has_edp_gemm": "Y",
+  "dsp_op": "Y",
+  "net_batch_size": 1,
+  "in_tensors": {
+    "num": 1,
+    "tensor_0": {
+      "name": "rf_000_DMA_IN_000_ts",
+      "tensor_name": "images",
+      "merged_from_children": false,
+      "children_tensors": [],
+      "children_tensor_ch_nums": [],
+      "dequant_scale_num": 1,
+      "dequant_scale": [
+        1.0
+      ],
+      "ctype": "RGB888P",
+      "dorder": "WHD",
+      "dim_len": 4,
+      "dtype": "UINT8",
+      "Dim": {
+        "size": [
+          640,
+          640,
+          3,
+          1
+        ],
+        "pitch": [
+          640,
+          640,
+          3,
+          1
+        ]
+      }
+    }
+  },
+  "out_tensors": {
+    "num": 3,
+    "tensor_0": {
+      "name": "rf_066_SILU_002_ts",
+      "tensor_name": "p3",
+      "merged_from_children": false,
+      "children_tensors": [],
+      "children_tensor_ch_nums": [],
+      "dequant_scale_num": 1,
+      "dequant_scale": [
+        0.25
+      ],
+      "ctype": "DEFAULT",
+      "dorder": "DWH",
+      "dim_len": 4,
+      "dtype": "INT8",
+      "Dim": {
+        "size": [
+          256,
+          80,
+          80,
+          1
+        ],
+        "pitch": [
+          256,
+          80,
+          80,
+          1
+        ]
+      }
+    },
+    "tensor_1": {
+      "name": "rf_081_SILU_002_ts",
+      "tensor_name": "p4",
+      "merged_from_children": false,
+      "children_tensors": [],
+      "children_tensor_ch_nums": [],
+      "dequant_scale_num": 1,
+      "dequant_scale": [
+        0.25
+      ],
+      "ctype": "DEFAULT",
+      "dorder": "DWH",
+      "dim_len": 4,
+      "dtype": "INT8",
+      "Dim": {
+        "size": [
+          256,
+          40,
+          40,
+          1
+        ],
+        "pitch": [
+          256,
+          40,
+          40,
+          1
+        ]
+      }
+    },
+    "tensor_2": {
+      "name": "rf_096_SILU_002_ts",
+      "tensor_name": "p5",
+      "merged_from_children": false,
+      "children_tensors": [],
+      "children_tensor_ch_nums": [],
+      "dequant_scale_num": 1,
+      "dequant_scale": [
+        0.00048828125
+      ],
+      "ctype": "DEFAULT",
+      "dorder": "DWH",
+      "dim_len": 4,
+      "dtype": "INT16",
+      "Dim": {
+        "size": [
+          256,
+          20,
+          20,
+          1
+        ],
+        "pitch": [
+          256,
+          20,
+          20,
+          1
+        ]
+      }
+    }
+  },
+  "activation": {
+    "size": 45232128
+  },
+  "weight": {
+    "size": 16344384
+  },
+  "task_num": 82,
+  "dag": {
+    "size": 2944
+  }
+}
