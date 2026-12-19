@@ -2,9 +2,9 @@
 
 # RT-DETR
 
-适用平台为 NX-3（Kalos 开发板，A1000 芯片）和 NX-5（Aura 开发板，C1200 芯片）。
+适用平台为 **NX-3000-D08-M** 和 **NX-5000-D16-M**。
 
-官方原版 RT-DETR（`rtdetr_r18vd`，输入 640x640）目标检测部署示例。模型由 BSTNNX 8.3.1 为黑芝麻 NX-3（A1000）与 NX-5（C1200）编译；本仓库提供编译后的模型包、Python 与 C++ 示例、转换配置和测试报告。
+官方原版 RT-DETR（`rtdetr_r18vd`，输入 640x640）目标检测部署示例。模型由 BSTNNX 8.3.1 为这两个平台编译。本仓库提供编译后的模型包、Python 与 C++ 示例、转换配置和测试报告。
 
 ## 概述
 
@@ -29,7 +29,7 @@
 
 ## 支持的模型
 
-| 模型 | 任务 | 输入 | 段数 | NX-3（A1000）折算 FPS | NX-5（C1200）折算 FPS |
+| 模型 | 任务 | 输入 | 段数 | NX-3000-D08-M (FPS) | NX-5000-D16-M (FPS) |
 |-|-|-|-:|-:|-:|
 | `rtdetr_r18vd` | 目标检测 | 1x3x640x640 | 1 (NPU Encoder) | [54.17](benchmarks/a1000/rtdetr_r18vd-a1000/detect.md) | [83.97](benchmarks/c1200/rtdetr_r18vd-c1200/detect.md) |
 
@@ -37,10 +37,10 @@
 
 ## 模型包
 
-| 芯片 | 模型 | 包目录（按执行顺序） | 大小 | 编译配置 | 测试报告 |
+| 平台 | 模型 | 包目录（按执行顺序） | 大小 | 编译配置 | 测试报告 |
 |-|-|-|-:|-|-|
-| A1000 | `rtdetr_r18vd` | `rtdetr_r18vd-a1000` | 15.7 MiB | [1](conversion/configs/a1000/rtdetr_r18vd-a1000/detect.yaml) | [1](benchmarks/a1000/rtdetr_r18vd-a1000/detect.md) |
-| C1200 | `rtdetr_r18vd` | `rtdetr_r18vd-c1200` | 15.7 MiB | [1](conversion/configs/c1200/rtdetr_r18vd-c1200/detect.yaml) | [1](benchmarks/c1200/rtdetr_r18vd-c1200/detect.md) |
+| NX-3000-D08-M | `rtdetr_r18vd` | `rtdetr_r18vd-a1000` | 15.7 MiB | [1](conversion/configs/a1000/rtdetr_r18vd-a1000/detect.yaml) | [1](benchmarks/a1000/rtdetr_r18vd-a1000/detect.md) |
+| NX-5000-D16-M | `rtdetr_r18vd` | `rtdetr_r18vd-c1200` | 15.7 MiB | [1](conversion/configs/c1200/rtdetr_r18vd-c1200/detect.yaml) | [1](benchmarks/c1200/rtdetr_r18vd-c1200/detect.md) |
 
 执行 `sh tools/verify.sh --chip <芯片> rtdetr_r18vd` 按 `manifest.yaml` 校验每个文件的 SHA256。
 
@@ -62,7 +62,7 @@
 
 ## 快速开始
 
-在板端仓库根目录执行。C++ 示例需要 CMake、C++17 编译器及 OpenCV、libbsnnrt、libbsrpc 开发文件。下例使用 C1200，A1000 上将 `--chip c1200` 换成 `--chip a1000`，将 `-C1200` 换成 `-A1000`。C++ 示例只运行骨干网络和编码器，打印 p3、p4、p5 的输出信息。Python 示例需安装 ONNX Runtime 并保留 `conversion/assets/rtdetr_r18vd/rtdetr_r18vd_decoder.onnx` 才会执行 CPU 解码，否则跳过解码。完整检测的可视化结果保存到 `runtime/python/pybsnn_result.jpg`。
+在板端仓库根目录执行。C++ 示例需要 CMake、C++17 编译器及 OpenCV、libbsnnrt、libbsrpc 开发文件。下例使用 NX-5000-D16-M，NX-3000-D08-M 上将 `--chip c1200` 换成 `--chip a1000`，将 `-C1200` 换成 `-A1000`。C++ 示例只运行骨干网络和编码器，打印 p3、p4、p5 的输出信息。Python 示例需安装 ONNX Runtime 并保留 `conversion/assets/rtdetr_r18vd/rtdetr_r18vd_decoder.onnx` 才会执行 CPU 解码，否则跳过解码。完整检测的可视化结果保存到 `runtime/python/pybsnn_result.jpg`。
 
 ```bash
 python3 tools/zoo.py list
