@@ -2,9 +2,9 @@ English | [简体中文](./README_cn.md)
 
 # RT-DETR
 
-Target platforms are NX-3 (Kalos board, A1000 chip) and NX-5 (Aura board, C1200 chip).
+Supported platforms: **NX-3000-D008-M** and **NX-5000-D016-M**.
 
-Official RT-DETR (`rtdetr_r18vd`, 640x640 input) object detection deployment sample compiled with BSTNNX 8.3.1 for Black Sesame NX-3 (A1000) and NX-5 (C1200).
+Official RT-DETR (`rtdetr_r18vd`, 640x640 input) object detection deployment sample compiled with BSTNNX 8.3.1 for SesameX NX-3000-D008-M and NX-5000-D016-M.
 
 ## Overview
 
@@ -25,7 +25,7 @@ Training code is not included in this repository.
 
 ## Supported Models
 
-| Model | Task | Input | Stages | NX-3 (A1000) equivalent FPS | NX-5 (C1200) equivalent FPS |
+| Model | Task | Input | Stages | NX-3000-D008-M (FPS) | NX-5000-D016-M (FPS) |
 |-|-|-|-:|-:|-:|
 | `rtdetr_r18vd` | Object Detection | 1x3x640x640 | 1 (NPU Encoder) | [54.17](benchmarks/a1000/rtdetr_r18vd-a1000/detect.md) | [83.97](benchmarks/c1200/rtdetr_r18vd-c1200/detect.md) |
 
@@ -33,16 +33,16 @@ Timing covers the NPU backbone and encoder only. Image resizing and CPU decoding
 
 ## Model Packages
 
-| Chip | Model | Package Directory | Size | Config | Benchmark |
+| Platform | Model | Package Directory | Size | Config | Benchmark |
 |-|-|-|-:|-|-|
-| A1000 | `rtdetr_r18vd` | `rtdetr_r18vd-a1000` | 15.7 MiB | [1](conversion/configs/a1000/rtdetr_r18vd-a1000/detect.yaml) | [1](benchmarks/a1000/rtdetr_r18vd-a1000/detect.md) |
-| C1200 | `rtdetr_r18vd` | `rtdetr_r18vd-c1200` | 15.7 MiB | [1](conversion/configs/c1200/rtdetr_r18vd-c1200/detect.yaml) | [1](benchmarks/c1200/rtdetr_r18vd-c1200/detect.md) |
+| NX-3000-D008-M | `rtdetr_r18vd` | `rtdetr_r18vd-a1000` | 15.7 MiB | [1](conversion/configs/a1000/rtdetr_r18vd-a1000/detect.yaml) | [1](benchmarks/a1000/rtdetr_r18vd-a1000/detect.md) |
+| NX-5000-D016-M | `rtdetr_r18vd` | `rtdetr_r18vd-c1200` | 15.7 MiB | [1](conversion/configs/c1200/rtdetr_r18vd-c1200/detect.yaml) | [1](benchmarks/c1200/rtdetr_r18vd-c1200/detect.md) |
 
 Run `sh tools/verify.sh --chip <chip> rtdetr_r18vd` to verify per-file SHA256 checksums against `manifest.yaml`.
 
 ## Quick Start
 
-Run from the repository root on C1200. Building the C++ sample requires CMake, a C++17 compiler and development files for OpenCV, libbsnnrt and libbsrpc. On A1000 replace `--chip c1200` with `--chip a1000` and `-C1200` with `-A1000`. The C++ sample runs the backbone and encoder and reports p3, p4 and p5. The Python sample skips CPU decoding unless ONNX Runtime and `conversion/assets/rtdetr_r18vd/rtdetr_r18vd_decoder.onnx` are available.
+Run from the repository root on NX-5000-D016-M. Building the C++ sample requires CMake, a C++17 compiler and development files for OpenCV, libbsnnrt and libbsrpc. On NX-3000-D008-M replace `--chip c1200` with `--chip a1000` and `-C1200` with `-A1000`. The C++ sample runs the backbone and encoder and reports p3, p4 and p5. The Python sample skips CPU decoding unless ONNX Runtime and `conversion/assets/rtdetr_r18vd/rtdetr_r18vd_decoder.onnx` are available.
 
 The complete Python detection example saves `runtime/python/pybsnn_result.jpg`.
 

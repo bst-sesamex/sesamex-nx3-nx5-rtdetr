@@ -9,5 +9,5 @@
 2. **BSTNNX 8.3.1 编译**：
    - 准备 100 张 COCO 640x640 BGR PNG 校准图置于 `calibration_images/rtdetr_r18vd/`；
    - 在 `bsnn_tools:8.3.1` 容器中执行：
-     - A1000：`bstnnx_run --config configs/a1000/rtdetr_r18vd-a1000/detect.yaml`
-     - C1200：`bstnnx_run --config configs/c1200/rtdetr_r18vd-c1200/detect.yaml`
+     - NX-3000-D008-M：`bstnnx_run --config configs/a1000/rtdetr_r18vd-a1000/detect.yaml`
+     - NX-5000-D016-M：`bstnnx_run --config configs/c1200/rtdetr_r18vd-c1200/detect.yaml`
